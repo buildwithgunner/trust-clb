@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management Team Meet and Greet Application</title>
+
+  <!-- Tailwind CSS (No build step required) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-2xl shadow-xl p-6 sm:p-8">
+    <!-- Top Heading -->
+    <div class="border-b border-slate-800 pb-5 mb-6">
+      <h1 class="text-2xl font-bold text-white">Management Team Meet and Greet Application</h1>
+      <p class="text-sm text-slate-400 mt-1">Fill out your details below to request a meet and greet session.</p>
+    </div>
+
+    <form id="meetGreetForm" class="space-y-5">
+      <!-- Name -->
+      <div>
+        <label for="fullName" class="block text-sm font-medium text-slate-300 mb-1">Full Name</label>
+        <input id="fullName" type="text" name="name" required placeholder="Enter your full name"
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-2.5 text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none" />
+      </div>
+
+      <!-- Sex & State -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="sex" class="block text-sm font-medium text-slate-300 mb-1">Sex</label>
+          <select id="sex" name="sex" required
+            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-2.5 text-white focus:border-orange-500 focus:outline-none">
+            <option value="">Select sex</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="state" class="block text-sm font-medium text-slate-300 mb-1">State</label>
+          <input id="state" type="text" name="state" required placeholder="Enter state"
+            class="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-2.5 text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Home Address -->
+      <div>
+        <label for="homeAddress" class="block text-sm font-medium text-slate-300 mb-1">Home Address</label>
+        <textarea id="homeAddress" name="home_address" rows="2" required placeholder="Enter your home address"
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-2.5 text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none"></textarea>
+      </div>
+
+      <!-- Duration of Meet -->
+      <div>
+        <label for="duration" class="block text-sm font-medium text-slate-300 mb-1">Duration of Meet</label>
+        <select id="duration" name="duration" required
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-2.5 text-white focus:border-orange-500 focus:outline-none">
+          <option value="">Select duration</option>
+          <option value="30 Minutes">30 Minutes</option>
+          <option value="1 Hour">1 Hour</option>
+          <option value="2 Hours">2 Hours</option>
+        </select>
+      </div>
+
+      <!-- Processing Fee of $400 -->
+      <div class="rounded-xl bg-orange-500/10 border border-orange-500/30 p-4 flex items-center justify-between">
+        <div>
+          <p class="text-sm font-semibold text-orange-300">Processing Fee</p>
+          <p class="text-xs text-slate-400">Required application processing fee</p>
+        </div>
+        <span class="text-xl font-bold text-orange-400">$400</span>
+      </div>
+
+      <!-- Method of Payment -->
+      <div>
+        <label for="paymentMethod" class="block text-sm font-medium text-slate-300 mb-1">Method of Payment</label>
+        <select id="paymentMethod" name="payment_method" required
+          class="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-2.5 text-white focus:border-orange-500 focus:outline-none">
+          <option value="">Select payment method</option>
+          <option value="Gift Card">Gift Card</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <!-- Optional Extra Field Based on Payment Method -->
+      <div id="paymentExtraBox" class="hidden rounded-lg bg-slate-800/70 border border-slate-700 p-4 space-y-2">
+        <label id="paymentExtraLabel" for="paymentExtraInput" class="block text-xs font-medium text-slate-300">
+          Payment Details
+        </label>
+        <input id="paymentExtraInput" type="text" name="payment_details" placeholder="Enter details"
+          class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none" />
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit"
+        class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-lg transition cursor-pointer">
+        Submit Application
+      </button>
+    </form>
+  </div>
+
+  <script>
+    const MANAGEMENT_EMAIL = 'mainofficialmanagementteam186@gmail.com';
+
+    const form = document.getElementById('meetGreetForm');
+    const paymentMethod = document.getElementById('paymentMethod');
+    const paymentExtraBox = document.getElementById('paymentExtraBox');
+    const paymentExtraLabel = document.getElementById('paymentExtraLabel');
+    const paymentExtraInput = document.getElementById('paymentExtraInput');
+
+    paymentMethod.addEventListener('change', () => {
+      const method = paymentMethod.value;
+
+      if (method === 'Gift Card') {
+        paymentExtraLabel.textContent = 'Gift Card Type & Code ($400)';
+        paymentExtraInput.placeholder = 'e.g. Apple / Steam / Amazon card details';
+        paymentExtraInput.required = true;
+        paymentExtraBox.classList.remove('hidden');
+      } else if (method === 'Bank Transfer') {
+        paymentExtraLabel.textContent = 'Sender Name / Transfer Reference ($400)';
+        paymentExtraInput.placeholder = 'Enter transfer reference or sender name';
+        paymentExtraInput.required = true;
+        paymentExtraBox.classList.remove('hidden');
+      } else if (method === 'Other') {
+        paymentExtraLabel.textContent = 'Specify Other Payment Method & Details ($400)';
+        paymentExtraInput.placeholder = 'Enter preferred method and details';
+        paymentExtraInput.required = true;
+        paymentExtraBox.classList.remove('hidden');
+      } else {
+        paymentExtraInput.required = false;
+        paymentExtraInput.value = '';
+        paymentExtraBox.classList.add('hidden');
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Application Submitted',
+        html: `Please inform the management team at <a href="mailto:${MANAGEMENT_EMAIL}" class="text-orange-400 underline font-medium break-all">${MANAGEMENT_EMAIL}</a> when you're done.`,
+        confirmButtonText: 'Done',
+        confirmButtonColor: '#f97316',
+        background: '#0f172a',
+        color: '#f8fafc'
+      });
+
+      form.reset();
+      paymentExtraBox.classList.add('hidden');
+      paymentExtraInput.required = false;
+    });
+  </script>
+</body>
+</html>
